@@ -7,7 +7,7 @@ Minimalist React UI kit designed for low cognitive load.
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BTreeMap/ui/main/docs/screens-dark.webp">
-  <img src="https://raw.githubusercontent.com/BTreeMap/ui/main/docs/screens-light.webp" width="820" alt="Two screens on a phone: a sign-in page with the drawing of a sleeping fox, and a list of recipes with a field to add one and an open menu">
+  <img src="https://raw.githubusercontent.com/BTreeMap/ui/main/docs/screens-light.webp" width="820" alt="Two screens on a phone: a sign-in page with the drawing of a sleeping heron, and a list of recipes with a field to add one and an open menu">
 </picture>
 </p>
 
