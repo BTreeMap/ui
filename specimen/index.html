@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>Noiseless</title>
+        <link rel="icon" href="../docs/emblem.svg" type="image/svg+xml" />
+        <!-- Phone: one sheet, as device is set. Wide screen: light and dark. -->
+        <style>
+            body { display: flex; height: 100dvh; margin: 0; }
+            iframe { flex: 1; width: 0; border: 0; color-scheme: light dark; }
+            iframe + iframe { display: none; }
+            @media (min-width: 800px) {
+                iframe { color-scheme: light; }
+                iframe + iframe { display: block; color-scheme: dark; }
+            }
+        </style>
+    </head>
+    <body>
+        <iframe src="sheet.html" title="Light"></iframe>
+        <iframe src="sheet.html" title="Dark"></iframe>
+    </body>
+</html>

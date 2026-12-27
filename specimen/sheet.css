@@ -1,0 +1,4 @@
+/* Marks and states stand in columns: two on phone, as many as fit on wide screen. */
+.marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 0 16px; }
+.mark { display: flex; justify-content: center; width: 40px; }
+.states { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
