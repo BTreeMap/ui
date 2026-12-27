@@ -12,11 +12,11 @@ import icon from "../docs/emblem.svg";
 import { create, ME, more, recipes, remove, server, type Filters, type Recipe } from "./recipes.ts";
 
 const [, shape] = / d="([^"]+)"/.exec(drawing)!;
-const fox: Emblem = {
+const heron: Emblem = {
     name: "Noiseless",
     shape: <path d={shape} />,
-    eyes: [[11.6, 18.2], [20.4, 18.2]],
-    eye: 1.35,
+    eyes: [[13.6, 9.6]],
+    eye: 1.3,
 };
 
 const linkTo = (recipe: Recipe) => `kit.example.com/${recipe.id}`;
@@ -27,7 +27,7 @@ function Sheet() {
             <header>
                 <a href="#" className="app">
                     <img src={icon} alt="" width={36} height={36} />
-                    {fox.name}
+                    {heron.name}
                 </a>
                 <Account />
             </header>
@@ -143,12 +143,12 @@ function Recipes() {
             </div>
             {searching && <SearchField q={filters.q} onSearch={(q) => setFilters({ ...filters, q })} onClose={toggle} />}
             {answer.tag === "failed" ? (
-                <Unread emblem={fox} busy={answer.busy}>
+                <Unread emblem={heron} busy={answer.busy}>
                     {answer.error}
                 </Unread>
             ) : (
                 <Unroll ready={list !== undefined}>
-                    {list?.items.length === 0 && <Empty emblem={fox}>Nothing found</Empty>}
+                    {list?.items.length === 0 && <Empty emblem={heron}>Nothing found</Empty>}
                     <ul className="list" aria-busy={isAsking}>
                         {list?.items.map((recipe) => <Row key={recipe.id} recipe={recipe} onUser={(by) => setFilters({ ...filters, by })} />)}
                     </ul>
@@ -268,10 +268,10 @@ const States = () => (
     <section className="group">
         <h2>States</h2>
         <div className="states">
-            <Unread emblem={fox} busy={false} onRetry={() => {}}>
+            <Unread emblem={heron} busy={false} onRetry={() => {}}>
                 No response
             </Unread>
-            <Empty emblem={fox}>No recipes yet</Empty>
+            <Empty emblem={heron}>No recipes yet</Empty>
         </div>
     </section>
 );
@@ -285,7 +285,7 @@ function Specimen() {
     const hash = useSyncExternalStore(onHash, () => location.hash);
     if (hash !== "#gate") return <Sheet />;
     return (
-        <Gate emblem={fox} foot={<Button kind="quiet">New account</Button>}>
+        <Gate emblem={heron} foot={<Button kind="quiet">New account</Button>}>
             <Button kind="main" onClick={() => (location.hash = "")}>
                 Sign in
             </Button>
