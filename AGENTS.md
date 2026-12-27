@@ -48,6 +48,7 @@ npm pack         # try it in an app: npm install ../ui/noiseless-*.tgz
 ## Version
 
 - Merge publishes version in `package.json`, if npm does not have it. Same version = nothing published.
+- npm scans each version before it shows it: `npm view` finds it only some minutes after job is green.
 - Raise it in PR that should reach apps: `npm version patch --no-git-tag-version`.
 - 0.0.x = free: anything may change. From 0.1.0 on, change that app must follow (name, prop, class) = `minor`, else `patch`.
 - No tags, no GitHub releases: npm is only place. Provenance on npm names commit of each version.

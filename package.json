@@ -1,6 +1,6 @@
 {
     "name": "noiseless",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "description": "Minimalist React UI kit designed for low cognitive load.",
     "keywords": [
         "react",
@@ -10,6 +10,7 @@
         "css",
         "minimalist"
     ],
+    "homepage": "https://s.joefang.org/ui",
     "license": "MIT",
     "repository": {
         "type": "git",
