@@ -25,6 +25,7 @@ Kit has its own words, each with one meaning. New part gets word that fits them,
 ## Code
 
 - One part, one file. Class has name of its part: `.in-place` for `InPlace`. Look = kit.css only, no inline style: strict content policy forbids it.
+- Rule with `:has()` that ends in `*` = Chromium computes styles of everything near it again, at each change: one key in a long text took seconds. End in class or tag, or rule rows out: `:not(li)`. `behavior.test.ts` counts styles.
 - `src/index.ts` = whole public surface. Name not in it may change any time.
 - `/** */` on public name = text for people, editors show it: plain sentences. `//` = for agents: reason code cannot show, one line, caveman.
 - `times.ts` = rules for answers. `times.test.ts` walks every state they can reach, and breaks them one at a time. New rule = new broken version there.
