@@ -88,6 +88,6 @@ A message stands where the person already looks, and nothing moves. The place de
 - The message stays as long as reading takes: 0.75 s to notice it, then 17 characters a second, and at least 2 s.
 - Give the cause alone, in a phrase that fits one line on a phone. That is about 24 characters, such as "Already taken" or "Could not save". The place shows what failed, and the button shows what to do next. A status code or the name of an exception helps only those who can open the developer tools, and it is there for them.
 
-`useAction` keeps the error of one action, so each row has its own. Throw `Invalid` to name the field whose value was turned down. If a thing does not exist, that is an answer too: the source gives `null`, and the page shows `Empty`.
+`useAction` keeps the error of one action, so each row has its own. Throw `Invalid` to name the field whose value was turned down. Work that opens another page when it is done asks `isHere` first, so that whoever has left stays where they are. If a thing does not exist, that is an answer too: the source gives `null`, and the page shows `Empty`.
 
 Advice is a `Note` with `kind="warn"`. It is amber, has an icon, and stays.

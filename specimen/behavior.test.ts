@@ -228,3 +228,26 @@ test("a menu costs the same in a short list and in a long one", async () => {
     // One rule with `:has()` and `*` is enough to make it all rows, each time.
     assert.ok(long < short + 100, `${short} styles, and ${long} with 200 rows more`);
 });
+
+test("whoever leaves while work runs is not brought back", async () => {
+    const page = await open();
+    const hash = () => page.evaluate(() => location.hash);
+    const creates = async (name: string) => {
+        await page.getByLabel("Name").fill(name);
+        await button(page, "Create").first().click();
+    };
+    await creates("Pumpkin soup");
+    await page.getByRole("heading", { name: "Pumpkin soup" }).waitFor();
+    assert.equal(await hash(), "#pumpkin-soup");
+    await button(page, "New recipe").click();
+    await turn(page, "Slow server");
+    await pause(page);
+    await creates("Leek pie");
+    await page.evaluate(() => (location.hash = "gate"));
+    await button(page, "Sign in").waitFor();
+    await page.clock.runFor(3000);
+    assert.equal(await hash(), "#gate");
+    await page.clock.resume();
+    await button(page, "Sign in").click();
+    await page.getByRole("link", { name: "Leek pie" }).waitFor();
+});

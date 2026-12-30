@@ -92,8 +92,10 @@ function New() {
             className="field first"
             onSubmit={(e) => {
                 e.preventDefault();
-                void run(async () => {
-                    setMade(await create(name));
+                void run(async (isHere) => {
+                    const recipe = await create(name);
+                    if (isHere()) location.hash = recipe.id;
+                    setMade(recipe);
                     setName("");
                 });
             }}
