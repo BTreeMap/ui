@@ -45,6 +45,19 @@ const turn = async (page: Page, name: "Slow server" | "Failing server") => {
     await page.getByRole("menuitem", { name }).click();
     await page.keyboard.press("Escape");
 };
+// How many elements get their styles computed again while `act` runs.
+async function restyled(page: Page, act: () => Promise<void>): Promise<number> {
+    const line = await page.context().newCDPSession(page);
+    const seen: { name: string; args: { elementCount?: number } }[] = [];
+    line.on("Tracing.dataCollected", ({ value }) => seen.push(...(value as unknown as typeof seen)));
+    await line.send("Tracing.start", { transferMode: "ReportEvents", traceConfig: { includedCategories: ["devtools.timeline"] } });
+    await act();
+    await page.evaluate(() => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))));
+    const over = new Promise((done) => line.once("Tracing.tracingComplete", done));
+    await line.send("Tracing.end");
+    await over;
+    return seen.reduce((sum, { name, args }) => sum + (name === "UpdateLayoutTree" ? (args.elementCount ?? 0) : 0), 0);
+}
 const focused = (page: Page) => page.evaluate(() => (document.activeElement as HTMLElement).innerText || document.activeElement?.getAttribute("aria-label"));
 
 test("a menu opens on its first item, follows the arrow keys, and gives the focus back", async () => {
@@ -193,4 +206,25 @@ test("the next page of a list goes below, and a new first page keeps it", async 
     await page.getByRole("heading", { name: "Pumpkin soup" }).waitFor();
     await page.getByRole("link", { name: "Pumpkin soup" }).waitFor();
     assert.equal(await page.getByText("Oat pancakes", { exact: true }).count(), 1);
+});
+
+test("a menu costs the same in a short list and in a long one", async () => {
+    const page = await open();
+    const menu = page.getByRole("menu");
+    await page.getByText("Miso soup", { exact: true }).waitFor();
+    const twice = async () => {
+        for (let i = 0; i < 2; i++) {
+            await button(page, "More for Rye bread").click();
+            await menu.waitFor();
+            await page.keyboard.press("Escape");
+            await menu.waitFor({ state: "detached" });
+        }
+    };
+    await twice();
+    const short = await restyled(page, twice);
+    await page.locator("li.row", { hasText: "Miso soup" }).evaluate((row) => row.parentElement!.append(...Array.from({ length: 200 }, () => row.cloneNode(true))));
+    await twice();
+    const long = await restyled(page, twice);
+    // One rule with `:has()` and `*` is enough to make it all rows, each time.
+    assert.ok(long < short + 100, `${short} styles, and ${long} with 200 rows more`);
 });

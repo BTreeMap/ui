@@ -425,8 +425,9 @@
         &.waited > .paper { --round: 17px; }
         &.waited:has(> .paper) { animation: cast 0.42s; }
     }
-    :is(.unroll[aria-busy="true"], main > :has(.unroll[aria-busy="true"])) ~ * { display: none !important; }
-    :is(.waited, main > :has(.waited)) ~ * { animation: follow 0.3s 0.16s var(--ease) both; }
+    /* `:not(li)`: rows never come after what waits. With `*`, Chromium looks at every row of a list when one changes. */
+    :is(.unroll[aria-busy="true"], main > :has(.unroll[aria-busy="true"])) ~ :not(li) { display: none !important; }
+    :is(.waited, main > :has(.waited)) ~ :not(li) { animation: follow 0.3s 0.16s var(--ease) both; }
     ul { transition: opacity 0.2s; }
     ul[aria-busy="true"] { opacity: 0.45; transition-delay: 0.2s; }
     .caret { display: block; width: 8px; height: 16px; margin-block: calc((1lh - 16px) / 2); border-radius: 2px; background: var(--edge); animation: appear 0.7s 0.15s ease-in-out infinite alternate both; }
@@ -462,7 +463,7 @@
         }
         > * + .over { position: absolute; inset: 0 0 auto; }
         > :not(.over) { transition: opacity 0.2s var(--ease); }
-        &:has(> .over) > :not(.over) { opacity: 0; transition: none; }
+        &.covered > :not(.over) { opacity: 0; transition: none; }
 
         .row & { font-size: 0.875rem; line-height: 1.25rem; }
         h2 > & > .over { top: 50%; translate: 0 -50%; }
@@ -472,7 +473,7 @@
 
             /* Only text goes: iOS hides caret of input that is see-through. */
             > :is(input, textarea, .line) { flex: 1; opacity: 1 !important; transition: -webkit-text-fill-color 0.2s var(--ease); }
-            &:has(> .over) > :is(input, textarea, .line) { -webkit-text-fill-color: transparent; caret-color: transparent; transition: none; }
+            &.covered > :is(input, textarea, .line) { -webkit-text-fill-color: transparent; caret-color: transparent; transition: none; }
             > * + .over { top: 50%; translate: 0 -50%; }
         }
     }
